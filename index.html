@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박영주 숏폼 포트폴리오 · TJ 티플즈 12기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 밝고 성실한 대학생 크리에이터, 노래방을 즐기는 사람의 말투
+IDEA: 노래방 조명 아래의 무대 — 콘텐츠 활동이 미러볼처럼 빛나는 방
+PICTURE: 미러볼 조명 아래 블로그·SNS·카드뉴스 콘텐츠가 떠 있는 무대
+COLOUR and TYPE: 보라빛 노래방 조명 + TJ 시안 블루 + 네온 퍼플 포인트 / Noto Sans KR + Space Grotesk 숫자
+LAYOUT: 히어로 무대 → 숫자 → 숏폼 역량 → 활동 → 기획안 → 역량 → 연락
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f7fc,#0a0f2e);--panel:light-dark(#ffffff,#121a45);--ink:light-dark(#121633,#eef0ff);--soft:light-dark(#4a5078,#b6bce0);
+--sky:#2a1468;--sky2:#160a3d;--line:light-dark(#e2ddf2,#352a6e);--accent:#a43bff;--blue:light-dark(#0a8fd6,#4cc8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 10px;text-wrap:balance;font-weight:900}
+.lead{color:var(--soft);max-width:62ch;margin:0 0 32px}
+.num{font-family:"Space Grotesk","Noto Sans KR",sans-serif}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--sky2) 92%,transparent);backdrop-filter:blur(8px);color:#fff}
+nav .wrap{display:flex;gap:18px;align-items:center;padding:12px max(5vw,18px);flex-wrap:wrap}
+nav b{font-weight:900;margin-right:auto}
+nav a{text-decoration:none;font-size:14px;opacity:.85;padding:6px 0}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+
+/* hero */
+.hero{background:radial-gradient(900px 500px at 78% 25%,#0aa6e8 0,#4a22a8 38%,var(--sky) 62%,var(--sky2) 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.08;margin:12px 0 18px;text-wrap:balance;font-weight:900}
+.hero p{color:#e2dcff;max-width:48ch;margin:0 0 24px}
+.tag{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 14px;font-size:14px}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.pill-row span{background:#fff;color:var(--sky);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+.hero{padding-bottom:clamp(80px,9vw,120px)}
+.sky-dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage{position:relative;width:100%;max-width:580px;margin-inline:auto;aspect-ratio:1/.92}
+.ring{position:absolute;left:-8%;right:-8%;top:14%;bottom:8%;border:1.5px dashed rgba(255,255,255,.28);border-radius:50%;transform:rotate(-14deg)}
+.planet{position:absolute;width:26%;aspect-ratio:1;left:-6%;bottom:2%;border-radius:50%;background:radial-gradient(circle at 32% 30%,#ffffff 0,#bfefff 22%,#3cc3f5 50%,#5a2bc4 85%,#2a1468 100%);box-shadow:0 0 80px rgba(60,195,245,.6),inset -14px -18px 30px rgba(20,5,60,.4)}
+.planet::after{content:"";position:absolute;left:-30%;right:-30%;top:44%;height:14%;border-radius:50%;border:3px solid rgba(214,180,255,.75);transform:rotate(-18deg)}
+.moon{position:absolute;width:7%;aspect-ratio:1;right:4%;top:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b8c6ff);box-shadow:0 0 24px rgba(184,198,255,.7)}
+.win{position:absolute;left:12%;right:6%;top:12%;background:#fff;color:#121633;border-radius:16px;box-shadow:0 30px 60px rgba(3,8,40,.55);overflow:hidden;z-index:2}
+.win .bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#eef1fb;font-size:12px;color:#4a5078}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:#c9cfe8;flex:none}
+.win .bar i:first-child{background:#a43bff}
+.win .bar span{margin-left:8px;background:#fff;border-radius:6px;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win .head{display:flex;align-items:center;gap:10px;padding:12px 14px 8px}
+.win .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#0aa6e8,#5a2bc4);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;flex:none}
+.win .head b{font-size:14px;display:block;line-height:1.2}
+.win .head small{font-size:12px;color:#4a5078}
+.win .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 14px 14px}
+.win .posts img{width:100%;aspect-ratio:198/281;object-fit:cover;object-position:top;border-radius:8px;border:1px solid #e3e6f3;display:block}
+.float{position:absolute;z-index:3;background:#fff;border-radius:14px;padding:6px 6px 8px;box-shadow:0 18px 40px rgba(3,8,40,.5);color:#121633}
+.float img{display:block;width:100%;border-radius:9px}
+.float span{display:block;font-size:12px;font-weight:700;padding:6px 4px 0;line-height:1.3}
+.win .head b,.win .head small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f1{width:38%;right:-4%;top:-2%;transform:rotate(6deg)}
+.f2{width:40%;left:-2%;bottom:4%;transform:rotate(-6deg)}
+.f3{width:26%;right:0;bottom:0;transform:rotate(4deg)}
+.f1,.f2,.f3{animation:bob 6s ease-in-out infinite}
+.f2{animation-delay:-2s}.f3{animation-delay:-4s}
+@keyframes bob{50%{translate:0 -8px}}
+@media (prefers-reduced-motion:reduce){.f1,.f2,.f3{animation:none}}
+.zoom{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(5,9,35,.86);display:none;place-items:center;padding:24px}
+.lb.on{display:grid}
+.lb img{max-width:min(92vw,960px);max-height:82vh;border-radius:12px;background:#fff}
+.lb p{color:#fff;text-align:center;margin:12px 0 0;font-size:14px}
+.lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#16237f;font-size:22px;cursor:pointer}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:-56px;position:relative;z-index:2}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 20px;box-shadow:0 10px 30px rgba(10,20,80,.08)}
+.stat .n{font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1;color:var(--blue)}
+.stat .n small{font-size:.5em;margin-left:2px}
+.stat p{margin:10px 0 0;color:var(--soft);font-size:14px}
+
+/* role */
+.role{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
+.card h3{margin:0 0 8px;font-size:20px}
+.card.main{background:var(--sky);color:#fff;border-color:var(--sky)}
+.card.main p,.card.main li{color:#d9deff}
+.badge{display:inline-block;font-size:13px;font-weight:700;border-radius:8px;padding:3px 10px;margin-bottom:12px;background:var(--accent);color:#fff}
+.badge.alt{background:transparent;border:1px solid var(--line);color:var(--soft)}
+.card ul{margin:10px 0 0;padding-left:18px}
+.card li{margin:4px 0}
+
+.blog{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;background:var(--sky);color:#fff;border-radius:24px;padding:clamp(22px,3.5vw,40px);box-shadow:0 20px 50px rgba(10,20,80,.18)}
+.blog h3{font-size:clamp(22px,2.6vw,28px);margin:0 0 18px;line-height:1.25}
+.bnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.bnums div{background:rgba(255,255,255,.1);border-radius:14px;padding:14px}
+.bnums b{display:block;font-size:clamp(22px,2.6vw,30px);line-height:1;white-space:nowrap}
+.bnums b small{font-size:.55em;margin-left:2px}
+.bnums span{font-size:13px;color:#c9d0ff}
+.blog ul{margin:0 0 22px;padding-left:18px;color:#d9deff}
+.blog li{margin:5px 0}
+.blog-posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:center}
+.blog-posts img{width:100%;aspect-ratio:198/281;object-fit:cover;object-position:top;border-radius:12px;background:#fff;display:block;box-shadow:0 12px 26px rgba(3,8,40,.4)}
+.blog-posts img:nth-child(2){transform:translateY(-14px)}
+.also{margin:16px 0 0;font-size:14px;color:var(--soft);padding:12px 16px;border:1px dashed var(--line);border-radius:12px}
+.also b{color:var(--ink)}
+
+/* activities */
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.act{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.act .ph{aspect-ratio:16/10;background:light-dark(#eef1fb,#0c1440);overflow:hidden}
+.act .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.act .ph.doc img{object-fit:contain;padding:10px}
+.act:hover .ph img{transform:scale(1.03)}
+.act .bd{padding:18px 22px 22px;display:flex;flex-direction:column;flex:1}
+.act .when{font-size:13px;color:var(--soft)}
+.act h3{font-size:18px;margin:4px 0 10px;line-height:1.35}
+.act ul{margin:0;padding-left:18px;font-size:15px;color:var(--soft)}
+.act .kind{margin-top:auto;padding-top:14px;display:flex;gap:6px;flex-wrap:wrap}
+.act .kind span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--blue)}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+
+/* plans */
+.plans{background:var(--sky2);color:#fff}
+.plans .lead{color:#c3cbff}
+.plan{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:20px;align-items:start;padding:22px 0;border-top:1px solid rgba(255,255,255,.16)}
+.plan:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.plan .ch{font-weight:700;color:#7fdcff;font-size:14px}
+.plan h3{margin:0 0 6px;font-size:19px;line-height:1.4}
+.plan p{margin:0;color:#c3cbff;font-size:15px}
+.plan .fmt{font-size:13px;white-space:nowrap;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 12px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.awards{margin-top:16px}
+.aw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:14px}
+.aw{margin:0;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:18px;align-items:start}
+.aw img{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;display:block;box-shadow:0 8px 20px rgba(10,20,80,.08)}
+.aw b{display:block;font-size:17px;line-height:1.4}
+.aw small{display:block;color:var(--soft);margin:4px 0 8px;font-size:13.5px}
+.aw span{display:block;font-size:15px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{background:color-mix(in srgb,var(--blue) 10%,transparent);color:var(--ink);border-radius:8px;padding:5px 11px;font-size:14px}
+.award{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start}
+.award img{width:92px;height:92px;object-fit:cover;object-position:center 30%;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+.award:first-of-type{border-top:0}
+.award b{display:block}
+.award small{color:var(--soft)}
+
+/* contact */
+.contact{background:var(--sky);color:#fff;text-align:center}
+.contact h2{max-width:none;margin:0 auto 14px}
+.nw{display:inline-block}
+.contact p{text-wrap:balance}
+.contact p{color:#d5dbff;margin:0 auto 26px;max-width:none}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#fff;color:var(--sky);font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.contact .note{font-size:13px;color:#aab3ea;margin:20px auto 0}
+footer{text-align:center;font-size:13px;color:var(--soft);padding:22px}
+
+@media(max-width:900px){
+.hero .wrap{grid-template-columns:minmax(0,1fr)}
+.fig{max-width:420px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.acts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.aw-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+nav a{display:none}
+.role,.acts,.skills,.mini{grid-template-columns:minmax(0,1fr)}
+.aw{grid-template-columns:120px minmax(0,1fr);gap:14px}
+.plan{grid-template-columns:minmax(0,1fr);gap:6px}
+.plan .fmt{justify-self:start}
+.stats{margin-top:-36px}
+.br-d,.contact .sep{display:none}
+.blog{grid-template-columns:minmax(0,1fr)}
+.bnums{gap:8px}.bnums div{padding:10px}
+.stage{aspect-ratio:1/1.02}
+.win{left:6%;right:4%;top:16%}
+.f1{width:32%;top:0;right:-2%}.f2{width:34%;bottom:6%}.f3{width:24%}
+.float span{font-size:10.5px}
+.ring{left:-4%;right:-4%}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>박영주 · TJ 티플즈 12기 지원</b>
+  <a href="#role">숏폼 역량</a>
+  <a href="#activities">활동</a>
+  <a href="#plans">숏폼 기획</a>
+  <a href="#skills">역량</a>
+  <a href="#contact">연락</a>
+</div></nav>
+
+<header class="hero band">
+  <svg class="sky-dots" id="stars" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 600 600" fill="#fff"></svg>
+  <div class="wrap" style="position:relative">
+    <div>
+      <span class="tag">TJ 서포터즈 티플즈 12기 지원 · 만 19세 이상</span>
+      <h1>노래방에서 보낸 시간을, 끝까지 보게 되는 숏폼으로</h1>
+      <p>고려대학교 보건환경융합과학부 박영주입니다. 7년 동안 블로그와 SNS를 운영하며 여러 브랜드의 서포터즈 콘텐츠를 기한 안에 빠짐없이 만들어 왔습니다. 시험이 끝나면 친구들과 가장 먼저 찾는 곳, TJ 노래방의 순간을 대학생의 시선으로 짧고 재밌게 담겠습니다.</p>
+      <div class="pill-row">
+        <span>SNS 7년 차</span><span>숏폼 · 짤 제작</span><span>미션 100% 이행</span><span>AI 영상 툴</span>
+      </div>
+    </div>
+    <div class="stage" aria-label="박영주의 네이버 블로그와 대표 콘텐츠 모음">
+      <div class="ring"></div>
+      <div class="planet"></div>
+      <div class="moon"></div>
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>blog.naver.com/carpediemming</span></div>
+        <div class="head"><div class="av">영주</div><div><b>carpediemming 블로그</b><small class="num">방문자 306,486 · 이웃 2,082</small></div></div>
+        <div class="posts">
+          <img class="zoom" src="img/copilot-study.webp" alt="Copilot 활용 학습 계획 블로그 포스팅">
+          <img class="zoom" src="img/notion-planner.webp" alt="노션 대학생 플래너 사용 후기 포스팅">
+          <img class="zoom" src="img/jaseng-cardnews.webp" alt="첩약 건강보험 시범사업 카드뉴스 포스팅">
+        </div>
+      </div>
+      <div class="float f1"><img class="zoom" src="img/notion-event.webp" alt="슈크림마을 인스타그램 이벤트 게시물"><span>인스타 이벤트 · 조회 8,811</span></div>
+      <div class="float f2"><img class="zoom" src="img/dbpia-cardnews.webp" alt="DBpia 설문 이벤트 카드뉴스"><span>DBpia 카드뉴스</span></div>
+      <div class="float f3"><img class="zoom" src="img/jaseng-product.webp" alt="자생한방병원 의약품 홍보 콘텐츠"><span>의약품 홍보 콘텐츠</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap stats">
+    <div class="stat"><div class="n num">306,486</div><p>블로그 누적 방문자</p></div>
+    <div class="stat"><div class="n num">2,082</div><p>블로그 이웃 수</p></div>
+    <div class="stat"><div class="n num">8,811</div><p>일주일 인스타 이벤트 게시물 조회수 (노션 서포터즈)</p></div>
+    <div class="stat"><div class="n num">12<small>개</small></div><p>2022–2025 대외활동 · 서포터즈, 미션 기한 내 완수</p></div>
+  </div>
+</section>
+
+<section class="band" id="role" style="padding-top:8px">
+  <div class="wrap">
+    <h2>숏폼 콘텐츠로 TJ를 알리겠습니다</h2>
+    <p class="lead">짧은 영상은 처음 3초에 결정된다고 생각합니다. 서포터즈 활동에서 익힌 ‘한눈에 들어오는 기획’과 7년 동안 쌓은 SNS 채널을 함께 쓰겠습니다.</p>
+    <div class="blog">
+      <div class="blog-txt">
+        <span class="badge">지원 분야 · 숏폼 콘텐츠</span>
+        <h3>보는 사람이 끝까지 머무는 짧은 콘텐츠</h3>
+        <div class="bnums">
+          <div><b class="num">8,811</b><span>인스타 이벤트 게시물 조회</span></div>
+          <div><b class="num">306,486</b><span>블로그 누적 방문자</span></div>
+          <div><b class="num">2,082</b><span>블로그 이웃</span></div>
+        </div>
+        <ul>
+          <li>Copilot+ PC 앰버서더: Clipchamp로 GIF 짤 콘텐츠를 만들고, 대학생의 하루를 따라가는 배터리 서바이벌 챌린지 후기 제작</li>
+          <li>노션 서포터즈: 커뮤니티 이벤트 2회를 기획하고 홍보 인스타그램을 운영해 게시물 하나로 조회수 8,811 달성</li>
+          <li>Clipchamp·Higgsfield·Midjourney 등 영상·AI 툴을 다뤄 본 경험으로 편집과 썸네일까지 직접 제작</li>
+          <li>숏폼마다 블로그 후기를 함께 발행해 검색 유입까지 이어지게 운영</li>
+        </ul>
+        <a class="btn" href="https://blog.naver.com/carpediemming">블로그 바로가기</a>
+      </div>
+      <div class="blog-posts">
+        <img class="zoom" src="img/notion-event.webp" alt="슈크림마을 인스타그램 이벤트 게시물 (조회수 8,811)">
+        <img class="zoom" src="img/copilot-posts.webp" alt="Copilot+ PC 배터리 챌린지 후기·Cocreator 로고 제작 포스팅">
+        <img class="zoom" src="img/dbpia-cardnews.webp" alt="DBpia 설문 이벤트 스토리형 카드뉴스">
+      </div>
+    </div>
+    <p class="also"><b>SNS 활동도 활발합니다.</b> 네이버 블로그 7년 운영 · X 계정 @carpediemming에서 영화·전시 관람 기록 공유 · GTQ 포토샵 자격으로 썸네일 직접 제작</p>
+  </div>
+</section>
+
+<section class="band" id="activities" style="padding-top:0">
+  <div class="wrap">
+    <h2>브랜드 콘텐츠를 만들어 온 무대</h2>
+    <p class="lead">브랜드의 메시지를 이해하고, 정해진 기간 안에 미션을 빠짐없이 수행해 본 경험입니다. 월 3건 이상 제작 조건도 꾸준히 지킬 수 있습니다.</p>
+    <div class="acts" id="acts"></div>
+    <div class="mini">
+      <div class="card">
+        <h3>이공계생만의 시선</h3>
+        <p style="color:var(--soft);margin:0">KSCY 연구 캠프 의학 세션에서 소아 베르니케 실어증 환자를 위한 AR 치료 프로그램을 연구해 청소년 학자상을 받았습니다. 정확하게 측정하고 비교하는 습관을 ‘노래방 고음 데시벨 측정’ 같은 재밌는 실험형 숏폼으로 살리겠습니다.</p>
+      </div>
+      <div class="card">
+        <h3>소비자 관점 · 협업 경험</h3>
+        <p style="color:var(--soft);margin:0">한빛 혼공학습단 13기·이지스 자바 서평단으로 교재 학습 기록을 남겼고, 설빙 소비자패널 9기·법무법인 창비 서포터즈 3기·여담기자단 8기로 사용자 입장에서 정보를 바라보는 연습을 했습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band plans" id="plans">
+  <div class="wrap">
+    <h2>티플즈 12기로 만들고 싶은 숏폼</h2>
+    <p class="lead">활동 기간(2027.01–02)은 대학생 겨울방학과 졸업·입학 시즌이 겹칩니다. 모임이 많아지는 시기의 흐름에 맞춰 월 3건씩, 두 달 동안 6편을 기획했습니다.</p>
+    <div id="planList"></div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2>자격 · 도구 · 수상</h2>
+    <p class="lead">기획부터 촬영, 편집, 썸네일까지 혼자 완성할 수 있도록 익혀 온 것들입니다.</p>
+    <div class="skills">
+      <div class="card">
+        <h3>자격 · 어학</h3>
+        <div class="chips"><span>TOEIC 900</span><span>ITQ 한글</span><span>ITQ 엑셀</span><span>ITQ 파워포인트</span><span>ITQ 인터넷</span><span>GTQ 포토샵</span><span>CDT 코딩창의개발능력</span></div>
+      </div>
+      <div class="card">
+        <h3>활용 도구</h3>
+        <div class="chips"><span>ChatGPT</span><span>Claude</span><span>Perplexity</span><span>Copilot</span><span>Midjourney</span><span>Higgsfield</span><span>Clipchamp</span><span>Notion</span><span>Photoshop</span><span>Word · Excel · PPT</span></div>
+      </div>
+    </div>
+    <div class="card awards">
+      <h3>수상</h3>
+      <div class="aw-grid">
+        <figure class="aw"><img class="zoom" src="img/award-kscy.webp" alt="KSCY 2023 청소년 학자상 상장"><figcaption><b>KSCY 청소년 학자상</b><small>2023.01 · 국제 청소년 학술 컨퍼런스 연구 캠프 트랙 · 생명공학분야 의학 세션</small><span>소아 베르니케 실어증 환자를 위한 증강현실(AR) 기반 치료 프로그램을 고안하고, 전통적 치료법과의 차이를 분석해 발표했습니다.</span></figcaption></figure>
+        <figure class="aw"><img class="zoom" src="img/award-yonsei.webp" alt="제3회 청소년 지역사회 문제 연구자상 장려상 상장"><figcaption><b>제3회 청소년 지역사회 문제 연구자상 · 장려상</b><small>2022.11 · 연세대학교 고등교육혁신원 · 헤르멘티 운영위원회 · 팀</small><span>장애인 이동권 보장 방안을 연구했고, 예산 기획·자료 조사·보고서 작성을 맡았습니다.</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2><span class="nw">노래방을 좋아하는 마음을,</span> <span class="nw">다시 보고 싶은 숏폼으로</span></h2>
+    <p><span class="nw">친구들과 웃고 떼창하던 그 순간을</span> <span class="nw">가장 TJ다운 장면으로 담아,</span><br class="br-d"> <span class="nw">더 많은 사람이 가까운 TJ 노래방을</span> <span class="nw">찾게 만들겠습니다.</span></p>
+    <div class="btns">
+      <a class="btn" href="https://blog.naver.com/carpediemming">네이버 블로그 바로가기</a>
+      <a class="btn ghost" href="mailto:carpediemming@korea.ac.kr">carpediemming@korea.ac.kr</a>
+    </div>
+    <p class="note"><span class="nw">블로그 blog.naver.com/carpediemming</span> <span class="sep">·</span> <span class="nw">이메일 carpediemming@korea.ac.kr</span></p>
+  </div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><button type="button" id="lbx" aria-label="닫기">×</button><div><img id="lbi" alt=""><p id="lbc"></p></div></div>
+
+<footer>박영주 · TJ 서포터즈 티플즈 12기 지원 포트폴리오 · 2026</footer>
+
+<script>
+{
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const acts=[
+    {t:'MS × 퀄컴 Copilot+ PC 앰버서더 2기',w:'2025.02 – 2025.04',img:'copilot-posts',pos:'top',d:['Copilot 활용 학습 계획·블로그 포스팅','이미지 생성 AI Cocreator로 블로그 로고 제작','Clipchamp로 GIF 짤 콘텐츠 제작','노트북 배터리 서바이벌 챌린지 후기'],k:['블로그','카드뉴스','짤']},
+    {t:'DBpia AI 사용자 패널',w:'2025.01 – 2025.11',img:'dbpia-table',pos:'left top',d:['ChatGPT·Claude·Perplexity·Grok·클로바 AI·Midjourney 사용법 5단계 분석','서비스별 장단점 비교 보고서','그룹 인터뷰 2회 · 토론회 2회 참여'],k:['분석 보고서','AI 리서치']},
+    {t:'노션 슈크림 서포터즈 4기',w:'2025.01 – 2025.03',img:'notion-event',pos:'top',d:['노션 소개 카드뉴스 · 블로그 포스팅','대학생 플래너 노션 템플릿 기획·제작','커뮤니티 이벤트 2회 기획, 홍보 인스타그램 운영 (조회수 8,811)'],k:['템플릿','카드뉴스','인스타']},
+    {t:'자생한방병원 자생서포터즈 3기',w:'2024.12 – 2025.02',img:'jaseng-visit',pos:'top',d:['자생메디바이오센터 현장 취재 기사','첩약 건강보험 시범사업 카드뉴스 + 기사 2편','의약품 홍보 콘텐츠 · 진료체험 점검 보고서'],k:['취재 기사','카드뉴스']},
+    {t:'행정안전부 생활공감정책참여단 10기',w:'2025.02 – 2025.07',img:'mois',pos:'center',d:['정책 아이디어 발굴 · 제안','정책 현장 모니터링 · 위촉식 참석'],k:['정책','모니터링']},
+    {t:'과학동아 우수 독자위원',w:'2022.08 – 2023.02',img:'dongascience',doc:true,d:['동아사이언스 과학동아 전지적 독자위원회 1기','6개월간 과학 잡지 자문 활동, 우수 독자위원 인증'],k:['과학','자문']}
+  ];
+  document.getElementById('acts').innerHTML=acts.map(a=>`<article class="act"><div class="ph${a.doc?' doc':''}"><img class="zoom" loading="lazy" src="img/${esc(a.img)}.webp" alt="${esc(a.t)} 활동 사진" style="object-position:${esc(a.pos||'center')}"></div><div class="bd"><span class="when num">${esc(a.w)}</span><h3>${esc(a.t)}</h3><ul>${a.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="kind">${a.k.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></article>`).join('');
+
+  const plans=[
+    {c:'1월 · 1주차',t:'2027 첫 노래방, 새해 첫 곡은 뭐로 부를까?',p:'친구들과 새해 첫 곡을 고르는 장면을 짧게 담고, 댓글로 “나의 새해 첫 곡”을 받는 참여형 숏폼입니다.',f:'릴스 · 쇼츠'},
+    {c:'1월 · 2주차',t:'이공계생이 측정해 본 노래방 고음 데시벨',p:'소음 측정 앱으로 곡별 최고 데시벨을 재고 결과를 그래프 자막으로 보여주는 실험형 콘텐츠입니다. 전공생다운 재미를 살립니다.',f:'실험형 숏폼'},
+    {c:'1월 · 4주차',t:'종강 후 동기 모임, 분위기 살리는 노래방 선곡 순서',p:'처음엔 떼창곡, 중간엔 듀엣곡, 마지막은 발라드까지 실제 모임 흐름대로 보여주고, 블로그에 곡 번호 리스트를 함께 정리합니다.',f:'숏폼 + 블로그'},
+    {c:'2월 · 1주차',t:'졸업·입학 시즌, 지금 부르기 좋은 노래 TOP 5',p:'졸업·새 출발 분위기의 곡을 짧은 구간 커버로 이어 붙여, 시즌에 맞는 노래방 방문 이유를 만듭니다.',f:'릴스 · 쇼츠'},
+    {c:'2월 · 2주차',t:'밸런타인데이 듀엣곡 챌린지',p:'친구와 함께 부르는 듀엣곡 챌린지를 만들고, 서포터즈 한정 이벤트와 연결해 참여를 이끕니다.',f:'챌린지 + 이벤트'},
+    {c:'2월 · 4주차',t:'개강 D-7, 방학 마지막 노래방 브이로그',p:'방학을 마무리하는 하루를 브이로그로 담고, 가까운 TJ 노래방을 찾는 과정부터 자연스럽게 보여줍니다.',f:'브이로그 숏폼'}
+  ];
+  document.getElementById('planList').innerHTML=plans.map(x=>`<div class="plan"><span class="ch">${esc(x.c)}</span><div><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p></div><span class="fmt">${esc(x.f)}</span></div>`).join('');
+
+  const g=document.getElementById('stars');let s='',seed=7;
+  const r=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  for(let i=0;i<140;i++){s+=`<circle cx="${(r()*600).toFixed(1)}" cy="${(r()*600).toFixed(1)}" r="${(r()*1.1+.25).toFixed(2)}" opacity="${(r()*.6+.2).toFixed(2)}"/>`}
+  g.innerHTML=s;
+  const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+  const close=()=>lb.classList.remove('on');
+  document.addEventListener('click',e=>{const t=e.target.closest('.zoom');if(t){lbi.src=t.src;lbi.alt=t.alt;lbc.textContent=t.alt;lb.classList.add('on');}else if(e.target===lb||e.target.id==='lbx'){close();}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+}
+</script>
+</body>
+</html>
